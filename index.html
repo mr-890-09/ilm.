@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>temperatuur ja aeg</title>
+</head>
+<body>
+
+    <button id="nupp">Mis temperatuur ja ilmakood praegu on?</button>
+    <div id="ilm"></div>
+    <div id="il"></div>
+
+    <script>
+        const nupp = document.getElementById("nupp");
+        const ilm = document.getElementById("ilm");
+        const ilmakood = document.getElementById("il");
+        
+        nupp.addEventListener("click", () => {
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=59.44&longitude=24.75&current=temperature_2m,weather_code,wind_speed_10m")
+        .then(response => response.json())
+        .then(data => {
+            ilm.innerHTML = data.current.temperature_2m + data.current_units.temperature_2m;
+            ilmakood.innerHTML = data.current.weather_code;
+        })
+        
+        })
+       
+    </script>
+    
+</body>
+</html>
+
+
+
+
+https://api.open-meteo.com/v1/forecast?latitude=59.44&longitude=24.75&current=temperature_2m,weather_code,wind_speed_10m
